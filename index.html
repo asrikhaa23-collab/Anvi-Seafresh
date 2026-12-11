@@ -203,6 +203,33 @@
 }
 
 loadCategories();
+  
+async function loadProducts() {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .eq("is_available", true);
+
+  const container = document.getElementById("products");
+
+  if (error) {
+    console.error("Product Error:", error);
+    return;
+  }
+
+  container.innerHTML = data.map(product => `
+    <div class="product">
+      <img src="${product.image_url || ''}" alt="${product.name}" width="200">
+      <h3>${product.name}</h3>
+      <p>${product.description || ""}</p>
+      <p>₹${product.price}</p>
+    </div>
+  `).join("");
+}
+
+loadProducts();
+
 </script>
+  <div id="products"></div>
 </body>
 </html>
