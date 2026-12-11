@@ -183,7 +183,7 @@
   async function loadCategories() {
   const { data, error } = await supabaseClient
     .from("categories")
-    .select("name")
+    .select("Name")
     .order("id");
 
   const container = document.getElementById("categories");
@@ -197,7 +197,7 @@
   container.innerHTML = data.map(category => `
     <div class="category">
       <div class="emoji">🐟</div>
-      ${category.name}
+      ${category.Name}
     </div>
   `).join("");
 }
