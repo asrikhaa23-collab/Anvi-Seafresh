@@ -132,24 +132,9 @@
 
 <section class="section">
   <h2>Our Categories</h2>
-  <div class="categories">
-    <div class="category">
-      <div class="emoji">🐟</div>
-      Fresh Fish
-    </div>
-    <div class="category">
-      <div class="emoji">🦐</div>
-      Fresh Prawns
-    </div>
-    <div class="category">
-      <div class="emoji">🦀</div>
-      Crabs
-    </div>
-    <div class="category">
-      <div class="emoji">🍤</div>
-      Cooked Seafood
-    </div>
-  </div>
+ <div class="categories" id="categories">
+  <p>Loading categories...</p>
+</div>
 </section>
 
 <section class="section">
@@ -195,6 +180,29 @@
   );
 
   console.log("Anvi SeaFresh Supabase Connected");
+  async function loadCategories() {
+  const { data, error } = await supabaseClient
+    .from("categories")
+    .select("name")
+    .order("id");
+
+  const container = document.getElementById("categories");
+
+  if (error) {
+    container.innerHTML = "<p>Categories loading failed</p>";
+    console.error(error);
+    return;
+  }
+
+  container.innerHTML = data.map(category => `
+    <div class="category">
+      <div class="emoji">🐟</div>
+      ${category.name}
+    </div>
+  `).join("");
+}
+
+loadCategories();
 </script>
 </body>
 </html>
