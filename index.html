@@ -190,7 +190,7 @@
 
   if (error) {
     container.innerHTML = "<p>Categories loading failed</p>";
-    console.error(error);
+    console.error("Category Error:", error.message, error.details, error.hint);
     return;
   }
 
