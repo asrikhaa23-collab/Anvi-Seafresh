@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#063b35">
+  <title>Anvi SeaFresh | Fresh Seafood</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5faf8;
+      color: #18332e;
+    }
+    header {
+      background: #063b35;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 23px; font-weight: bold; }
+    .logo span { color: #f6c85f; }
+    .hero {
+      background: linear-gradient(120deg, #063b35, #087b69);
+      color: white;
+      padding: 65px 22px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 34px; margin-bottom: 15px; }
+    .hero p { font-size: 16px; line-height: 1.7; }
+    .section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px 18px;
+    }
+    h2 { margin-bottom: 18px; }
+    .delivery {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 3px 15px #0000000c;
+    }
+    select {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      border: 1px solid #cbdad5;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .charge {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #087b69;
+    }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+    }
+    .category {
+      background: white;
+      padding: 25px 12px;
+      text-align: center;
+      border-radius: 12px;
+      font-weight: bold;
+      box-shadow: 0 3px 12px #0000000b;
+    }
+    .category .emoji { font-size: 35px; margin-bottom: 10px; }
+    .notice {
+      background: #e5f4ef;
+      padding: 20px;
+      border-radius: 12px;
+      line-height: 1.7;
+    }
+    footer {
+      background: #063b35;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      line-height: 1.8;
+    }
+    .whatsapp {
+      display: inline-block;
+      margin-top: 16px;
+      background: #20bd68;
+      color: white;
+      padding: 13px 22px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    @media(max-width: 500px) {
+      .hero h1 { font-size: 27px; }
+      header { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🐟 Anvi <span>SeaFresh</span></div>
+  <div>Fresh Seafood</div>
+</header>
+
+<section class="hero">
+  <h1>Fresh Seafood at Your Doorstep!</h1>
+  <p>புதிய கடல் உணவுகள் உங்கள் வீட்டிற்கே.<br>
+  Fresh Seafood • Quality • Home Delivery</p>
+</section>
+
+<section class="section">
+  <div class="delivery">
+    <h2>📍 Select Your Delivery Area</h2>
+    <p>உங்கள் பகுதியைத் தேர்வு செய்யுங்கள்.</p>
+    <select id="area" onchange="updateCharge()">
+      <option value="">Select Area</option>
+      <option value="59">Dhanushkodi</option>
+      <option value="49">Rameswaram</option>
+      <option value="39">Pamban</option>
+      <option value="29">Thangachimadam</option>
+      <option value="49">Mandapam</option>
+    </select>
+    <div class="charge" id="charge">
+      Delivery charge: Select your area
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Our Categories</h2>
+  <div class="categories">
+    <div class="category">
+      <div class="emoji">🐟</div>
+      Fresh Fish
+    </div>
+    <div class="category">
+      <div class="emoji">🦐</div>
+      Fresh Prawns
+    </div>
+    <div class="category">
+      <div class="emoji">🦀</div>
+      Crabs
+    </div>
+    <div class="category">
+      <div class="emoji">🍤</div>
+      Cooked Seafood
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="notice">
+    <h2>Welcome to Anvi SeaFresh!</h2>
+    <p>எங்களுடைய கடல் உணவுகள் மற்றும் ஆர்டர் வசதிகள் விரைவில் இங்கே கிடைக்கும்.</p>
+    <p>Our online seafood ordering service is being prepared.</p>
+  </div>
+</section>
+
+<footer>
+  <h2>Anvi SeaFresh</h2>
+  Fresh Seafood & Cooked Seafood<br>
+  Rameswaram – Pamban – Mandapam
+  <br>
+  <a class="whatsapp"
+     href="https://wa.me/917538895308"
+     target="_blank">
+     Contact on WhatsApp
+  </a>
+</footer>
+
+<script>
+  function updateCharge() {
+    const area = document.getElementById("area");
+    const charge = document.getElementById("charge");
+    if (!area.value) {
+      charge.textContent = "Delivery charge: Select your area";
+      return;
+    }
+    charge.textContent = "Delivery Charge: ₹" + area.value;
+  }
+</script>
+
+</body>
+</html>
