@@ -298,6 +298,19 @@ function updateCart() {
 
   document.getElementById("cart-total").textContent =
     "Total: ₹" + total;
+  const charge = deliveryCharges[
+  document.getElementById("area").value
+] || 0;
+
+document.getElementById("checkout-total").textContent =
+  "Grand Total: ₹" + (total + charge);
+  const totalText =
+  document.getElementById("cart-total").textContent;
+
+const cartTotal = Number(totalText.replace("Total: ₹", "")) || 0;
+
+document.getElementById("checkout-total").textContent =
+  "Grand Total: ₹" + (cartTotal + charge);
 
   cartItems.querySelectorAll(".plus").forEach(button => {
     button.onclick = () => {
