@@ -103,8 +103,24 @@
 
 <header>
   <div class="logo">🐟 Anvi <span>SeaFresh</span></div>
-  <div>Fresh Seafood</div>
+  <div>
+    <button id="login-btn">Login / Sign Up</button>
+    <span>Fresh Seafood</span>
+  </div>
 </header>
+  <div id="auth-box" style="display:none; padding:20px; background:white;">
+  <h2>Customer Login / Sign Up</h2>
+
+  <input id="auth-email" type="email" placeholder="Email Address">
+
+  <input id="auth-password" type="password" placeholder="Password">
+
+  <button id="signup-btn">Sign Up</button>
+  <button id="signin-btn">Login</button>
+  <button id="logout-btn" style="display:none;">Logout</button>
+
+  <p id="auth-message"></p>
+</div>
 
 <section class="hero">
   <h1>Fresh Seafood at Your Doorstep!</h1>
@@ -211,6 +227,62 @@ if (window.updateCart) window.updateCart();
 
   document.body.appendChild(result);
 })();
+    document.getElementById("login-btn").onclick = function () {
+    document.getElementById("auth-box").style.display = "block";
+  };
+
+  document.getElementById("signup-btn").onclick = async function () {
+    const email = document.getElementById("auth-email").value.trim();
+    const password = document.getElementById("auth-password").value;
+
+    const { error } = await supabaseClient.auth.signUp({
+      email,
+      password
+    });
+
+    document.getElementById("auth-message").textContent =
+      error ? error.message : "Sign up successful! Check your email.";
+  };
+
+  document.getElementById("signin-btn").onclick = async function () {
+    const email = document.getElementById("auth-email").value.trim();
+    const password = document.getElementById("auth-password").value;
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    document.getElementById("auth-message").textContent =
+      error ? error.message : "Login successful!";
+  };
+    document.getElementById("logout-btn").onclick = async function () {
+    const { error } = await supabaseClient.auth.signOut();
+
+    document.getElementById("auth-message").textContent =
+      error ? error.message : "Logged out successfully!";
+  };
+
+  async function checkLogin() {
+    const { data } = await supabaseClient.auth.getSession();
+
+    const loggedIn = !!data.session;
+
+    document.getElementById("auth-box").style.display =
+      loggedIn ? "block" : "none";
+
+    document.getElementById("logout-btn").style.display =
+      loggedIn ? "inline-block" : "none";
+
+    document.getElementById("login-btn").style.display =
+      loggedIn ? "none" : "inline-block";
+  }
+
+  supabaseClient.auth.onAuthStateChange(() => {
+    checkLogin();
+  });
+
+  checkLogin();
   async function loadCategories() {
   const { data, error } = await supabaseClient
     .from("categories")
@@ -357,7 +429,17 @@ async function loadProducts() {
 
   window.updateCart();
 }
+document.getElementById("place-order").onclick = async function () {
+  const { data } = await supabaseClient.auth.getSession();
 
+  if (!data.session) {
+    alert("Please Login before placing your order.");
+    document.getElementById("auth-box").style.display = "block";
+    return;
+  }
+
+  alert("Login verified! Next we will save your order.");
+};
 loadProducts();
 
   </script>
