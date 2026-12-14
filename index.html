@@ -180,6 +180,22 @@
   );
 
   console.log("Anvi SeaFresh Supabase Connected");
+  (async function () {
+  const { data, error } = await supabaseClient
+    .from("categories")
+    .select("*");
+
+  const result = document.createElement("p");
+
+  if (error) {
+    result.textContent = "Categories Error: " + error.message;
+  } else {
+    result.textContent = "Categories: " +
+      data.map(item => item.Name || item.name).join(", ");
+  }
+
+  document.body.appendChild(result);
+})();
   async function loadCategories() {
   const { data, error } = await supabaseClient
     .from("categories")
