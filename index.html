@@ -267,7 +267,7 @@ function updateCart() {
       <p>${item.name} × ${item.quantity}</p>
       <button class="minus" data-id="${item.id}">−</button>
       <button class="plus" data-id="${item.id}">+</button>
-      <span> ₹${item.price * item.quantity}</span>
+      <span>₹${item.price * item.quantity}</span>
     </div>
   `).join("") || "Cart is empty";
 
@@ -300,7 +300,6 @@ function updateCart() {
           p => String(p.id) !== button.dataset.id
         );
       }
-
       updateCart();
     };
   });
@@ -331,38 +330,8 @@ container.querySelectorAll(".add-cart").forEach(button => {
   };
 });
 }
-
-    const existing = window.cart.find(
-      item => String(item.id) === String(product.id)
-    );
-
-    if (existing) {
-      existing.quantity++;
-    } else {
-      window.cart.push({
-        id: product.id,
-        name: product.name,
-        price: Number(product.price),
-        quantity: 1
-      });
-    }
-
-    document.getElementById("cart-items").textContent =
-      window.cart.map(item =>
-        item.name + " x " + item.quantity
-      ).join(", ");
-
-    const total = window.cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
-    );
-
-    document.getElementById("cart-total").textContent =
-      "Total: ₹" + total;
-  });
-});
-}
 loadProducts();
-
+  
 </script>
 </body>
 </html>
