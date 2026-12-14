@@ -228,11 +228,16 @@ async function loadProducts() {
     .eq("is_available", true);
 
   const container = document.getElementById("products");
+  
+if (error) {
+  container.textContent = "Products Error: " + error.message;
+  return;
+}
 
-  if (error) {
-    console.error("Product Error:", error);
-    return;
-  }
+if (!data || data.length === 0) {
+  container.textContent = "No available products found.";
+  return;
+}
 
   container.innerHTML = data.map(product => `
     <div class="product">
