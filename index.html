@@ -296,24 +296,24 @@ function updateCart() {
     (sum, item) => sum + item.price * item.quantity, 0
   );
 
-  document.getElementById("cart-total").textContent = "Total: ₹" + total;
+ document.getElementById("cart-total").textContent =
+  "Total: ₹" + total;
 
-  const charges = {
-    Thangachimadam: 29,
-    Pamban: 39,
-    Rameswaram: 49,
-    Mandapam: 49,
-    Dhanushkodi: 59
-  };
+const charges = {
+  Thangachimadam: 29,
+  Pamban: 39,
+  Rameswaram: 49,
+  Mandapam: 49,
+  Dhanushkodi: 59
+};
 
-  const charge = charges[document.getElementById("area").value] || 0;
+const charge = charges[document.getElementById("area").value] || 0;
 
-  document.getElementById("delivery-charge").textContent =
-    "Delivery Charge: ₹" + charge;
+document.getElementById("delivery-charge").textContent =
+  "Delivery Charge: ₹" + charge;
 
-  document.getElementById("checkout-total").textContent =
-    "Grand Total: ₹" + (total + charge);
-
+document.getElementById("checkout-total").textContent =
+  "Grand Total: ₹" + (total + charge);
   cartItems.querySelectorAll(".plus").forEach(button => {
     button.onclick = () => {
       const item = window.cart.find(p => String(p.id) === button.dataset.id);
@@ -322,40 +322,7 @@ function updateCart() {
     };
   });
 
-  cartItems.querySelectorAll(".minus").forEach(button => {
-    button.onclick = () => {
-      const item = window.cart.find(p => String(p.id) === button.dataset.id);
-      item.quantity--;
-
-      if (item.quantity <= 0) {
-        window.cart = window.cart.filter(p => String(p.id) !== button.dataset.id);
-      }
-      updateCart();
-    };
-  });
-}
-
-container.querySelectorAll(".add-cart").forEach(button => {
-  button.onclick = () => {
-    const product = data.find(p => String(p.id) === button.dataset.id);
-    const existing = window.cart.find(p => String(p.id) === String(product.id));
-
-    if (existing) {
-      existing.quantity++;
-    } else {
-      window.cart.push({
-        id: product.id,
-        name: product.name,
-        price: Number(product.price),
-        quantity: 1
-      });
-    }
-
-    updateCart();
-  };
-});
-}
-loadProducts();
+c
   
 </script>
   <p id="delivery-charge">Delivery Charge: Select your area</p>
@@ -371,18 +338,9 @@ const deliveryCharges = {
 };
 
 document.getElementById("area").addEventListener("change", function() {
-  const charge = deliveryCharges[this.value] || 0;
-
-  document.getElementById("delivery-charge").textContent =
-    "Delivery Charge: ₹" + charge;
-
-  const cartTotal = window.cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
-
-  document.getElementById("checkout-total").textContent =
-    "Grand Total: ₹" + (cartTotal + charge);
+  updateCart();
 });
-</script>
+
+  </script>
 </body>
 </html>
