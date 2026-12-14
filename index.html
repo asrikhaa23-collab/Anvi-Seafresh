@@ -167,15 +167,7 @@
 
   <textarea id="customer-address"
     placeholder="Delivery Address"></textarea>
-
-  <select id="area">
-    <option value="">Select Delivery Area</option>
-    <option value="Thangachimadam">Thangachimadam - ₹29</option>
-    <option value="Pamban">Pamban - ₹39</option>
-    <option value="Rameswaram">Rameswaram - ₹49</option>
-    <option value="Mandapam">Mandapam - ₹49</option>
-    <option value="Dhanushkodi">Dhanushkodi - ₹59</option>
-  </select>
+    <p id="checkout-total">Grand Total: ₹0</p>
 
   <button id="place-order">Place Order</button>
 </div>
@@ -188,6 +180,7 @@
       return;
     }
     charge.textContent = "Delivery Charge: ₹" + area.value;
+if (window.updateCart) window.updateCart();
   }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -249,28 +242,30 @@ async function loadProducts() {
     .eq("is_available", true);
 
   const container = document.getElementById("products");
-  
-if (error) {
-  container.textContent = "Products Error: " + error.message;
-  return;
-}
 
-if (!data || data.length === 0) {
-  container.textContent = "No available products found.";
-  return;
-}
+  if (error) {
+    container.textContent = "Products Error: " + error.message;
+    console.error(error);
+    return;
+  }
 
- window.cart = window.cart || [];
+  if (!data || data.length === 0) {
+    container.textContent = "No available products found.";
+    return;
+  }
 
-container.innerHTML = `
-  <div id="cart-summary">
-    <h2>My Cart</h2>
-    <p id="cart-items">Cart is empty</p>
-    <h3 id="cart-total">Total: ₹0</h3>
-  </div>
-` + data.map(product => `
+  window.cart = window.cart || [];
+
+  container.innerHTML = `
+    <div id="cart-summary">
+      <h2>My Cart</h2>
+      <div id="cart-items">Cart is empty</div>
+      <h3 id="cart-total">Total: ₹0</h3>
+    </div>
+  ` + data.map(product => `
     <div class="product">
-      <img src="${product.image_url || ''}" alt="${product.name}" width="200">
+      <img src="${product.image_url || ''}"
+           alt="${product.name}" width="200">
       <h3>${product.name}</h3>
       <p>${product.description || ""}</p>
       <p>₹${product.price}</p>
@@ -280,66 +275,90 @@ container.innerHTML = `
     </div>
   `).join("");
 
-function updateCart() {
-  const cartItems = document.getElementById("cart-items");
+  window.updateCart = function () {
+    const cartItems = document.getElementById("cart-items");
 
-  cartItems.innerHTML = window.cart.map(item => `
-    <div>
-      <p>${item.name} × ${item.quantity}</p>
-      <button class="minus" data-id="${item.id}">−</button>
-      <button class="plus" data-id="${item.id}">+</button>
-      <span>₹${item.price * item.quantity}</span>
-    </div>
-  `).join("") || "Cart is empty";
+    cartItems.innerHTML = window.cart.map(item => `
+      <div>
+        <p>${item.name} × ${item.quantity}</p>
+        <button class="minus" data-id="${item.id}">−</button>
+        <button class="plus" data-id="${item.id}">+</button>
+        <span>₹${item.price * item.quantity}</span>
+      </div>
+    `).join("") || "Cart is empty";
 
-  const total = window.cart.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
+    const total = window.cart.reduce(
+      (sum, item) => sum + item.price * item.quantity, 0
+    );
 
- document.getElementById("cart-total").textContent =
-  "Total: ₹" + total;
+    const charge = Number(
+      document.getElementById("area").value
+    ) || 0;
 
-const charges = {
-  Thangachimadam: 29,
-  Pamban: 39,
-  Rameswaram: 49,
-  Mandapam: 49,
-  Dhanushkodi: 59
-};
+    document.getElementById("cart-total").textContent =
+      "Total: ₹" + total;
 
-const charge = charges[document.getElementById("area").value] || 0;
+    document.getElementById("charge").textContent =
+      charge ? "Delivery Charge: ₹" + charge
+             : "Delivery charge: Select your area";
 
-document.getElementById("delivery-charge").textContent =
-  "Delivery Charge: ₹" + charge;
+    document.getElementById("checkout-total").textContent =
+      "Grand Total: ₹" + (total + charge);
 
-document.getElementById("checkout-total").textContent =
-  "Grand Total: ₹" + (total + charge);
-  cartItems.querySelectorAll(".plus").forEach(button => {
-    button.onclick = () => {
-      const item = window.cart.find(p => String(p.id) === button.dataset.id);
-      item.quantity++;
-      updateCart();
-    };
+    const deliveryDisplay = document.getElementById("delivery-charge");
+    if (deliveryDisplay) {
+      deliveryDisplay.textContent =
+        "Delivery Charge: ₹" + charge;
+    }
+  };
+
+  container.addEventListener("click", function (event) {
+    const id = event.target.dataset.id;
+
+    if (!id) return;
+
+    if (event.target.classList.contains("add-cart")) {
+      const product = data.find(p => String(p.id) === id);
+      const existing = window.cart.find(p => String(p.id) === id);
+
+      if (existing) {
+        existing.quantity++;
+      } else {
+        window.cart.push({
+          id: product.id,
+          name: product.name,
+          price: Number(product.price),
+          quantity: 1
+        });
+      }
+    }
+
+    if (event.target.classList.contains("plus")) {
+      const item = window.cart.find(p => String(p.id) === id);
+      if (item) item.quantity++;
+    }
+
+    if (event.target.classList.contains("minus")) {
+      const item = window.cart.find(p => String(p.id) === id);
+      if (item) {
+        item.quantity--;
+        if (item.quantity <= 0) {
+          window.cart = window.cart.filter(p => String(p.id) !== id);
+        }
+      }
+    }
+
+    window.updateCart();
   });
 
-c
-  
-</script>
-  <p id="delivery-charge">Delivery Charge: Select your area</p>
-<p id="checkout-total">Grand Total: ₹0</p>
+  document.getElementById("area").addEventListener("change", function () {
+    window.updateCart();
+  });
 
-<script>
-const deliveryCharges = {
-  "Thangachimadam": 29,
-  "Pamban": 39,
-  "Rameswaram": 49,
-  "Mandapam": 49,
-  "Dhanushkodi": 59
-};
+  window.updateCart();
+}
 
-document.getElementById("area").addEventListener("change", function() {
-  updateCart();
-});
+loadProducts();
 
   </script>
 </body>
