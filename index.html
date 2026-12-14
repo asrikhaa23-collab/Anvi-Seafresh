@@ -296,33 +296,27 @@ function updateCart() {
     (sum, item) => sum + item.price * item.quantity, 0
   );
 
-  document.getElementById("cart-total").textContent =
-    "Total: ₹" + total;
-  const charge = deliveryCharges[
-  document.getElementById("area").value
-] || 0;
+  document.getElementById("cart-total").textContent = "Total: ₹" + total;
 
-document.getElementById("checkout-total").textContent =
-  "Grand Total: ₹" + (total + charge);
-  const charge = deliveryCharges[
-  document.getElementById("area").value
-] || 0;
+  const charges = {
+    Thangachimadam: 29,
+    Pamban: 39,
+    Rameswaram: 49,
+    Mandapam: 49,
+    Dhanushkodi: 59
+  };
 
-document.getElementById("checkout-total").textContent =
-  "Grand Total: ₹" + (total + charge);
-  const totalText =
-  document.getElementById("cart-total").textContent;
+  const charge = charges[document.getElementById("area").value] || 0;
 
-const cartTotal = Number(totalText.replace("Total: ₹", "")) || 0;
+  document.getElementById("delivery-charge").textContent =
+    "Delivery Charge: ₹" + charge;
 
-document.getElementById("checkout-total").textContent =
-  "Grand Total: ₹" + (cartTotal + charge);
+  document.getElementById("checkout-total").textContent =
+    "Grand Total: ₹" + (total + charge);
 
   cartItems.querySelectorAll(".plus").forEach(button => {
     button.onclick = () => {
-      const item = window.cart.find(
-        p => String(p.id) === button.dataset.id
-      );
+      const item = window.cart.find(p => String(p.id) === button.dataset.id);
       item.quantity++;
       updateCart();
     };
@@ -330,15 +324,11 @@ document.getElementById("checkout-total").textContent =
 
   cartItems.querySelectorAll(".minus").forEach(button => {
     button.onclick = () => {
-      const item = window.cart.find(
-        p => String(p.id) === button.dataset.id
-      );
+      const item = window.cart.find(p => String(p.id) === button.dataset.id);
       item.quantity--;
 
       if (item.quantity <= 0) {
-        window.cart = window.cart.filter(
-          p => String(p.id) !== button.dataset.id
-        );
+        window.cart = window.cart.filter(p => String(p.id) !== button.dataset.id);
       }
       updateCart();
     };
@@ -347,13 +337,8 @@ document.getElementById("checkout-total").textContent =
 
 container.querySelectorAll(".add-cart").forEach(button => {
   button.onclick = () => {
-    const product = data.find(
-      p => String(p.id) === button.dataset.id
-    );
-
-    const existing = window.cart.find(
-      p => String(p.id) === String(product.id)
-    );
+    const product = data.find(p => String(p.id) === button.dataset.id);
+    const existing = window.cart.find(p => String(p.id) === String(product.id));
 
     if (existing) {
       existing.quantity++;
