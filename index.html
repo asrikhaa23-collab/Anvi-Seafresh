@@ -381,8 +381,16 @@ const deliveryCharges = {
 
 document.getElementById("area").addEventListener("change", function() {
   const charge = deliveryCharges[this.value] || 0;
+
   document.getElementById("delivery-charge").textContent =
     "Delivery Charge: ₹" + charge;
+
+  const cartTotal = window.cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  document.getElementById("checkout-total").textContent =
+    "Grand Total: ₹" + (cartTotal + charge);
 });
 </script>
 </body>
