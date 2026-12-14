@@ -259,11 +259,78 @@ container.innerHTML = `
     </div>
   `).join("");
 
+function updateCart() {
+  const cartItems = document.getElementById("cart-items");
+
+  cartItems.innerHTML = window.cart.map(item => `
+    <div>
+      <p>${item.name} × ${item.quantity}</p>
+      <button class="minus" data-id="${item.id}">−</button>
+      <button class="plus" data-id="${item.id}">+</button>
+      <span> ₹${item.price * item.quantity}</span>
+    </div>
+  `).join("") || "Cart is empty";
+
+  const total = window.cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  document.getElementById("cart-total").textContent =
+    "Total: ₹" + total;
+
+  cartItems.querySelectorAll(".plus").forEach(button => {
+    button.onclick = () => {
+      const item = window.cart.find(
+        p => String(p.id) === button.dataset.id
+      );
+      item.quantity++;
+      updateCart();
+    };
+  });
+
+  cartItems.querySelectorAll(".minus").forEach(button => {
+    button.onclick = () => {
+      const item = window.cart.find(
+        p => String(p.id) === button.dataset.id
+      );
+      item.quantity--;
+
+      if (item.quantity <= 0) {
+        window.cart = window.cart.filter(
+          p => String(p.id) !== button.dataset.id
+        );
+      }
+
+      updateCart();
+    };
+  });
+}
+
 container.querySelectorAll(".add-cart").forEach(button => {
-  button.addEventListener("click", () => {
+  button.onclick = () => {
     const product = data.find(
-      item => String(item.id) === button.dataset.id
+      p => String(p.id) === button.dataset.id
     );
+
+    const existing = window.cart.find(
+      p => String(p.id) === String(product.id)
+    );
+
+    if (existing) {
+      existing.quantity++;
+    } else {
+      window.cart.push({
+        id: product.id,
+        name: product.name,
+        price: Number(product.price),
+        quantity: 1
+      });
+    }
+
+    updateCart();
+  };
+});
+}
 
     const existing = window.cart.find(
       item => String(item.id) === String(product.id)
