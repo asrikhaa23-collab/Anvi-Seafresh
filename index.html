@@ -158,6 +158,27 @@
 </footer>
   <h2>Our Products</h2>
  <div id="products"></div>
+  <div id="checkout">
+  <h2>Customer Details</h2>
+
+  <input id="customer-name" placeholder="Your Name">
+
+  <input id="customer-phone" placeholder="Mobile Number">
+
+  <textarea id="customer-address"
+    placeholder="Delivery Address"></textarea>
+
+  <select id="area">
+    <option value="">Select Delivery Area</option>
+    <option value="Thangachimadam">Thangachimadam - ₹29</option>
+    <option value="Pamban">Pamban - ₹39</option>
+    <option value="Rameswaram">Rameswaram - ₹49</option>
+    <option value="Mandapam">Mandapam - ₹49</option>
+    <option value="Dhanushkodi">Dhanushkodi - ₹59</option>
+  </select>
+
+  <button id="place-order">Place Order</button>
+</div>
 <script>
   function updateCharge() {
     const area = document.getElementById("area");
@@ -332,6 +353,24 @@ container.querySelectorAll(".add-cart").forEach(button => {
 }
 loadProducts();
   
+</script>
+  <p id="delivery-charge">Delivery Charge: Select your area</p>
+<p id="checkout-total">Grand Total: ₹0</p>
+
+<script>
+const deliveryCharges = {
+  "Thangachimadam": 29,
+  "Pamban": 39,
+  "Rameswaram": 49,
+  "Mandapam": 49,
+  "Dhanushkodi": 59
+};
+
+document.getElementById("area").addEventListener("change", function() {
+  const charge = deliveryCharges[this.value] || 0;
+  document.getElementById("delivery-charge").textContent =
+    "Delivery Charge: ₹" + charge;
+});
 </script>
 </body>
 </html>
