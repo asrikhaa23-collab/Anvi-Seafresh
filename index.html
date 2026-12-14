@@ -304,6 +304,12 @@ function updateCart() {
 
 document.getElementById("checkout-total").textContent =
   "Grand Total: ₹" + (total + charge);
+  const charge = deliveryCharges[
+  document.getElementById("area").value
+] || 0;
+
+document.getElementById("checkout-total").textContent =
+  "Grand Total: ₹" + (total + charge);
   const totalText =
   document.getElementById("cart-total").textContent;
 
