@@ -231,8 +231,7 @@ if (window.updateCart) window.updateCart();
 
   document.body.appendChild(result);
 })();
-  
-document.getElementById("signup-btn").onclick = async function () {
+ document.getElementById("signup-btn").onclick = async function () {
   const username = document.getElementById("auth-username").value.trim();
   const password = document.getElementById("auth-password").value;
 
@@ -243,9 +242,23 @@ document.getElementById("signup-btn").onclick = async function () {
     }
   );
 
-  document.getElementById("auth-message").textContent =
-    error ? error.message : data.message;
-};
+  if (error) {
+    let message = error.message;
+
+    if (error.context) {
+      try {
+        const result = await error.context.json();
+        message = result.error || JSON.stringify(result);
+      } catch (e) {}
+    }
+
+    document.getElementById("auth-message").textContent = message;
+    return;
+  }
+
+  document.getElementById("auth-message").textContent = data.message;
+}; 
+
 
 document.getElementById("signin-btn").onclick = async function () {
   const username = document.getElementById("auth-username").value.trim();
