@@ -1,0 +1,3 @@
+
+[functions.customer-auth]
+verify_jwt = false
