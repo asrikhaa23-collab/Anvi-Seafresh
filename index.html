@@ -108,20 +108,21 @@
     <span>Fresh Seafood</span>
   </div>
 </header>
-  <div id="auth-box" style="display:none; padding:20px; background:white;">
+<div id="auth-box" style="display:none; padding:20px; background:white;">
   <h2>Customer Login / Sign Up</h2>
 
-  <input id="auth-email" type="email" placeholder="Email Address">
+  <input id="auth-username" type="text"
+    placeholder="Choose Username">
 
-  <input id="auth-password" type="password" placeholder="Password">
+  <input id="auth-password" type="password"
+    placeholder="Password">
 
-  <button id="signup-btn">Sign Up</button>
+  <button id="signup-btn">Create Account</button>
   <button id="signin-btn">Login</button>
   <button id="logout-btn" style="display:none;">Logout</button>
 
   <p id="auth-message"></p>
-</div>
-
+</div>  
 <section class="hero">
   <h1>Fresh Seafood at Your Doorstep!</h1>
   <p>புதிய கடல் உணவுகள் உங்கள் வீட்டிற்கே.<br>
@@ -211,6 +212,9 @@ if (window.updateCart) window.updateCart();
   );
 
   console.log("Anvi SeaFresh Supabase Connected");
+  document.getElementById("login-btn").onclick = function () {
+  document.getElementById("auth-box").style.display = "block";
+};
   (async function () {
   const { data, error } = await supabaseClient
     .from("categories")
@@ -227,35 +231,49 @@ if (window.updateCart) window.updateCart();
 
   document.body.appendChild(result);
 })();
-    document.getElementById("login-btn").onclick = function () {
-    document.getElementById("auth-box").style.display = "block";
-  };
+  
+document.getElementById("signup-btn").onclick = async function () {
+  const username = document.getElementById("auth-username").value.trim();
+  const password = document.getElementById("auth-password").value;
 
-  document.getElementById("signup-btn").onclick = async function () {
-    const email = document.getElementById("auth-email").value.trim();
-    const password = document.getElementById("auth-password").value;
+  const { data, error } = await supabaseClient.functions.invoke(
+    "customer-auth",
+    {
+      body: { action: "signup", username, password }
+    }
+  );
 
-    const { error } = await supabaseClient.auth.signUp({
-      email,
-      password
-    });
+  document.getElementById("auth-message").textContent =
+    error ? error.message : data.message;
+};
 
-    document.getElementById("auth-message").textContent =
-      error ? error.message : "Sign up successful! Check your email.";
-  };
+document.getElementById("signin-btn").onclick = async function () {
+  const username = document.getElementById("auth-username").value.trim();
+  const password = document.getElementById("auth-password").value;
 
-  document.getElementById("signin-btn").onclick = async function () {
-    const email = document.getElementById("auth-email").value.trim();
-    const password = document.getElementById("auth-password").value;
+  const { data, error } = await supabaseClient.functions.invoke(
+    "customer-auth",
+    {
+      body: { action: "login", username, password }
+    }
+  );
 
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
+  if (error) {
+    document.getElementById("auth-message").textContent = error.message;
+    return;
+  }
 
-    document.getElementById("auth-message").textContent =
-      error ? error.message : "Login successful!";
-  };
+  const { error: sessionError } = await supabaseClient.auth.setSession({
+    access_token: data.session.access_token,
+    refresh_token: data.session.refresh_token
+  });
+
+  document.getElementById("auth-message").textContent =
+    sessionError ? sessionError.message : "Login successful!";
+};
+ 
+ 
+ 
     document.getElementById("logout-btn").onclick = async function () {
     const { error } = await supabaseClient.auth.signOut();
 
