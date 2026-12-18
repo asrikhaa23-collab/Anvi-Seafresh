@@ -272,9 +272,16 @@ document.getElementById("signin-btn").onclick = async function () {
   );
 
   if (error) {
-    document.getElementById("auth-message").textContent = error.message;
-    return;
-  }
+  let message = error.message;
+
+  try {
+    const details = await error.context.json();
+    message = details.error || details.message || message;
+  } catch (e) {}
+
+  document.getElementById("auth-message").textContent = message;
+  return;
+}
 
   const { error: sessionError } = await supabaseClient.auth.setSession({
     access_token: data.session.access_token,
