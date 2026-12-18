@@ -188,6 +188,24 @@
 
   <button id="place-order">Place Order</button>
 </div>
+  <section id="admin-dashboard" style="display:none; padding:20px;">
+  <h2>🛠️ Anvi SeaFresh Admin Dashboard</h2>
+
+  <div>
+    <h3>Total Orders</h3>
+    <p id="total-orders">0</p>
+  </div>
+
+  <div>
+    <h3>Total Sales</h3>
+    <p id="total-sales">₹0</p>
+  </div>
+
+  <h3>Recent Orders</h3>
+  <div id="admin-orders">
+    Loading orders...
+  </div>
+</section>
 <script>
   function updateCharge() {
     const area = document.getElementById("area");
