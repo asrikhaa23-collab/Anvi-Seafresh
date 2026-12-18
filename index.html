@@ -320,7 +320,46 @@ document.getElementById("signin-btn").onclick = async function () {
   };
 
   async function checkLogin()
-  async function checkAdminDashboard() {
+  async function checkAdminDashboard() 
+  async function loadAdminDashboard() {
+  const { data: orders, error } = await supabaseClient
+    .from("orders")
+    .select("id, customer_name, total_amount, order_status, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Dashboard Error:", error);
+    document.getElementById("admin-orders").textContent =
+      "Orders loading failed: " + error.message;
+    return;
+  }
+
+  const totalOrders = orders.length;
+
+  const totalSales = orders.reduce(
+    (sum, order) => sum + Number(order.total_amount || 0),
+    0
+  );
+
+  document.getElementById("total-orders").textContent = totalOrders;
+  document.getElementById("total-sales").textContent =
+    "₹" + totalSales.toLocaleString("en-IN");
+
+  const container = document.getElementById("admin-orders");
+  container.innerHTML = "";
+
+  orders.forEach(order => {
+    const item = document.createElement("p");
+
+    item.textContent =
+      "Order #" + order.id +
+      " | " + order.customer_name +
+      " | ₹" + order.total_amount +
+      " | " + order.order_status;
+
+    container.appendChild(item);
+  });
+}{
   const dashboard = document.getElementById("admin-dashboard");
 
   const { data: { user }, error: userError } =
