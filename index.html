@@ -319,7 +319,38 @@ document.getElementById("signin-btn").onclick = async function () {
       error ? error.message : "Logged out successfully!";
   };
 
-  async function checkLogin() {
+  async function checkLogin()
+  async function checkAdminDashboard() {
+  const dashboard = document.getElementById("admin-dashboard");
+
+  const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    dashboard.style.display = "none";
+    return;
+  }
+
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("role, is_active")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Admin Check Error:", error);
+    dashboard.style.display = "none";
+    return;
+  }
+
+  if (profile && profile.role === "admin" && profile.is_active === true) {
+    dashboard.style.display = "block";
+  } else {
+    dashboard.style.display = "none";
+  }
+}
+
+checkAdminDashboard();{
     const { data } = await supabaseClient.auth.getSession();
 
     const loggedIn = !!data.session;
