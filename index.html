@@ -384,6 +384,7 @@ document.getElementById("signin-btn").onclick = async function () {
 
   if (profile && profile.role === "admin" && profile.is_active === true) {
     dashboard.style.display = "block";
+    loadAdminDashboard();
   } else {
     dashboard.style.display = "none";
   }
