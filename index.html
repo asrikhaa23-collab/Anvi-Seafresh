@@ -206,6 +206,10 @@
     Loading orders...
   </div>
 </section>
+  <section id="admin-products" style="display:none; padding:20px;">
+  <h2>📦 Products Management</h2>
+  <div id="admin-products-list">Loading products...</div>
+</section>
 <script>
   function updateCharge() {
     const area = document.getElementById("area");
@@ -411,7 +415,40 @@ async function loadAdminDashboard() {
     container.appendChild(card);
   });
 }
+async function loadAdminProducts() {
+  const { data: products, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .order("id", { ascending: false });
 
+  const container = document.getElementById("admin-products-list");
+
+  if (error) {
+    container.textContent = "Products loading failed: " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  products.forEach(product => {
+    const item = document.createElement("div");
+    item.style.cssText = "background:white;padding:15px;margin:10px 0;border:1px solid #ddd;border-radius:10px;";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const price = document.createElement("p");
+    price.textContent = "Price: ₹" + product.price;
+
+    const stock = document.createElement("p");
+    stock.textContent = "Stock: " + product.stock_quantity;
+
+    item.appendChild(name);
+    item.appendChild(price);
+    item.appendChild(stock);
+    container.appendChild(item);
+  });
+}
 
 async function checkAdminDashboard() {
   const dashboard = document.getElementById("admin-dashboard");
