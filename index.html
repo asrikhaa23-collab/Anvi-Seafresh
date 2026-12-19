@@ -468,6 +468,7 @@ if (userError || !user) {
     .maybeSingle();
 
    if (error) {
+     document.getElementById("admin-products").style.display = "none";
     dashboard.style.display = "none";
     document.getElementById("auth-message").textContent =
       "Admin Check Failed: " + error.message;
