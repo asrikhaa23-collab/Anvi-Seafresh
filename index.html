@@ -429,6 +429,38 @@ async function loadAdminDashboard() {
       });
 
     select.value = order.order_status || "pending";
+    
+const paymentSelect = document.createElement("select");
+
+["pending", "paid", "failed"]
+  .forEach(status => {
+    const option = document.createElement("option");
+    option.value = status;
+    option.textContent = "Payment: " + status.toUpperCase();
+    paymentSelect.appendChild(option);
+  });
+
+paymentSelect.value = order.payment_status || "pending";
+
+const paymentButton = document.createElement("button");
+paymentButton.textContent = "Update Payment";
+paymentButton.style.margin = "10px";
+
+paymentButton.onclick = async function () {
+  const { error } = await supabaseClient
+    .from("orders")
+    .update({ payment_status: paymentSelect.value })
+    .eq("id", order.id);
+
+  if (error) {
+    alert("Payment update failed: " + error.message);
+    return;
+  }
+
+  alert("Payment status updated!");
+  loadAdminDashboard();
+};
+
 
     const button = document.createElement("button");
     button.textContent = "Update Status";
@@ -452,6 +484,8 @@ async function loadAdminDashboard() {
     card.appendChild(details);
     card.appendChild(select);
     card.appendChild(button);
+    card.appendChild(paymentSelect);
+card.appendChild(paymentButton);
     container.appendChild(card);
   });
 }
