@@ -333,24 +333,24 @@ async function checkLogin() {
     loggedIn ? "none" : "inline-block";
 }
 
+
 async function loadAdminDashboard() {
   const { data: orders, error } = await supabaseClient
     .from("orders")
-    .select("id, customer_name, total_amount, order_status, created_at")
+    .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.error("Dashboard Error:", error);
     document.getElementById("admin-orders").textContent =
       "Orders loading failed: " + error.message;
     return;
   }
 
-  document.getElementById("total-orders").textContent = orders.length;
+  document.getElementById("total-orders").textContent =
+    orders.length;
 
   const totalSales = orders.reduce(
-    (sum, order) => sum + Number(order.total_amount || 0),
-    0
+    (sum, order) => sum + Number(order.total_amount || 0), 0
   );
 
   document.getElementById("total-sales").textContent =
@@ -360,14 +360,58 @@ async function loadAdminDashboard() {
   container.innerHTML = "";
 
   orders.forEach(order => {
-    const item = document.createElement("p");
-    item.textContent =
-      "Order #" + order.id + " | " +
-      order.customer_name + " | ₹" +
-      order.total_amount + " | " + order.order_status;
-    container.appendChild(item);
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:white;padding:15px;margin:12px 0;border-radius:10px;border:1px solid #ddd;";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Order #" + order.id +
+      " | " + order.customer_name +
+      " | Phone: " + order.phone +
+      " | Address: " + order.address +
+      " | Area: " + order.area +
+      " | Amount: ₹" + order.total_amount +
+      " | Current Status: " + order.order_status;
+
+    const select = document.createElement("select");
+
+    ["pending", "confirmed", "preparing", "delivered", "cancelled"]
+      .forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status.toUpperCase();
+        select.appendChild(option);
+      });
+
+    select.value = order.order_status || "pending";
+
+    const button = document.createElement("button");
+    button.textContent = "Update Status";
+    button.style.margin = "10px";
+
+    button.onclick = async function () {
+      const { error } = await supabaseClient
+        .from("orders")
+        .update({ order_status: select.value })
+        .eq("id", order.id);
+
+      if (error) {
+        alert("Status update failed: " + error.message);
+        return;
+      }
+
+      alert("Order status updated!");
+      loadAdminDashboard();
+    };
+
+    card.appendChild(details);
+    card.appendChild(select);
+    card.appendChild(button);
+    container.appendChild(card);
   });
 }
+
 
 async function checkAdminDashboard() {
   const dashboard = document.getElementById("admin-dashboard");
