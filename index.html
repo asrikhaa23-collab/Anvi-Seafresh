@@ -386,17 +386,22 @@ async function checkAdminDashboard() {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  if (error) {
-    console.error("Admin Check Error:", error);
+   if (error) {
     dashboard.style.display = "none";
+    document.getElementById("auth-message").textContent =
+      "Admin Check Failed: " + error.message;
     return;
   }
 
   if (profile && profile.role === "admin" && profile.is_active === true) {
     dashboard.style.display = "block";
+    document.getElementById("auth-message").textContent =
+      "Admin access confirmed!";
     loadAdminDashboard();
   } else {
     dashboard.style.display = "none";
+    document.getElementById("auth-message").textContent =
+      "Admin profile not found: " + JSON.stringify(profile);
   }
 }
 
