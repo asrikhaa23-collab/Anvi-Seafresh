@@ -554,6 +554,8 @@ async function loadProducts() {
   });
 
   window.updateCart();
+}
+
 document.getElementById("place-order").onclick = async function () {
   try {
     const { data } = await supabaseClient.auth.getSession();
