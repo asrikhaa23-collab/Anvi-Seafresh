@@ -520,6 +520,7 @@ async function loadAdminDashboard() {
 
   loadAdminProducts();
 };
+
 async function loadAdminProducts() {
   const { data: products, error } = await supabaseClient
     .from("products")
@@ -542,15 +543,63 @@ async function loadAdminProducts() {
     const name = document.createElement("h3");
     name.textContent = product.name;
 
-    const price = document.createElement("p");
-    price.textContent = "Price: ₹" + product.price;
+    const price = document.createElement("input");
+    price.type = "number";
+    price.value = product.price;
+    price.placeholder = "Price";
 
-    const stock = document.createElement("p");
-    stock.textContent = "Stock: " + product.stock_quantity;
+    const stock = document.createElement("input");
+    stock.type = "number";
+    stock.value = product.stock_quantity;
+    stock.placeholder = "Stock Quantity";
+
+    const availability = document.createElement("select");
+    availability.innerHTML = `
+      <option value="true">Available</option>
+      <option value="false">Unavailable</option>
+    `;
+    availability.value = String(product.is_available);
+
+    const save = document.createElement("button");
+    save.textContent = "Save Changes";
+
+    save.onclick = async function () {
+      const newPrice = Number(price.value);
+      const newStock = Number(stock.value);
+
+      if (price.value === "" || stock.value === "" || newPrice < 0 || newStock < 0) {
+        alert("Please enter valid price and stock.");
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from("products")
+        .update({
+          price: newPrice,
+          stock_quantity: newStock,
+          is_available: availability.value === "true"
+        })
+        .eq("id", product.id);
+
+      if (error) {
+        alert("Update failed: " + error.message);
+        return;
+      }
+
+      alert("Product updated successfully!");
+      loadAdminProducts();
+    };
 
     item.appendChild(name);
+    item.appendChild(document.createElement("br"));
     item.appendChild(price);
+    item.appendChild(document.createElement("br"));
     item.appendChild(stock);
+    item.appendChild(document.createElement("br"));
+    item.appendChild(availability);
+    item.appendChild(document.createElement("br"));
+    item.appendChild(save);
+
     container.appendChild(item);
   });
 }
