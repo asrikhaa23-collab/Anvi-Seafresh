@@ -479,6 +479,8 @@ async function checkAdminDashboard() {
     document.getElementById("auth-message").textContent =
       "Admin access confirmed!";
     loadAdminDashboard();
+    document.getElementById("admin-products").style.display = "block";
+loadAdminProducts();
   } else {
     dashboard.style.display = "none";
     document.getElementById("auth-message").textContent =
