@@ -497,7 +497,6 @@ async function loadAdminDashboard() {
     .from("products")
     .insert({
       name,
-      description,
       category_id: Number(category_id),
       price,
       stock_quantity,
