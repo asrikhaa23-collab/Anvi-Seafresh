@@ -455,11 +455,11 @@ async function checkAdminDashboard() {
 
   const { data: { user }, error: userError } =
     await supabaseClient.auth.getUser();
-
-  if (userError || !user) {
-    dashboard.style.display = "none";
-    return;
-  }
+if (userError || !user) {
+  dashboard.style.display = "none";
+  document.getElementById("admin-products").style.display = "none";
+  return;
+}
 
   const { data: profile, error } = await supabaseClient
     .from("profiles")
