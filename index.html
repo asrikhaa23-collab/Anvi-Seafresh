@@ -428,14 +428,13 @@ for (const order of orders) {
 
     const select = document.createElement("select");
 
-    ["pending", "confirmed", "preparing", "delivered", "cancelled"]
-      .forEach(status => {
-        const option = document.createElement("option");
-        option.value = status;
-        option.textContent = status.toUpperCase();
-        select.appendChild(option);
-      };
-
+   ["pending", "confirmed", "preparing", "delivered", "cancelled"]
+  .forEach(status => {
+    const option = document.createElement("option");
+    option.value = status;
+    option.textContent = status.toUpperCase();
+    select.appendChild(option);
+  });
     select.value = order.order_status || "pending";
     
 const paymentSelect = document.createElement("select");
