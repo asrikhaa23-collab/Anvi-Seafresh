@@ -669,6 +669,7 @@ deleteBtn.onclick = async function () {
   });
 }
 
+
 async function loadCustomerOrders() {
   const section = document.getElementById("customer-orders");
   const container = document.getElementById("customer-orders-list");
@@ -712,17 +713,20 @@ async function loadCustomerOrders() {
     return;
   }
 
-  orders.forEach(order => {
+  for (const order of orders) {
     const card = document.createElement("div");
     card.style.cssText =
       "background:white;padding:15px;margin:12px 0;border:1px solid #ddd;border-radius:10px;";
 
-    const details = document.createElement("p");
-    details.textContent =
-      "Order #" + order.id +
-      " | Date: " + new Date(order.created_at).toLocaleDateString("en-IN") +
-      " | Area: " + order.area +
-      " | Amount: ₹" + order.total_amount;
+    const details = document.createElement("h3");
+    details.textContent = "Order #" + order.id;
+
+    const date = document.createElement("p");
+    date.textContent =
+      "Date: " + new Date(order.created_at).toLocaleDateString("en-IN");
+
+    const area = document.createElement("p");
+    area.textContent = "Delivery Area: " + order.area;
 
     const orderStatus = document.createElement("p");
     orderStatus.textContent =
@@ -733,10 +737,55 @@ async function loadCustomerOrders() {
       "Payment Status: " + (order.payment_status || "pending").toUpperCase();
 
     card.appendChild(details);
+    card.appendChild(date);
+    card.appendChild(area);
     card.appendChild(orderStatus);
     card.appendChild(paymentStatus);
+
+    const heading = document.createElement("h4");
+    heading.textContent = "Ordered Products";
+    card.appendChild(heading);
+
+    const { data: items, error: itemsError } = await supabaseClient
+      .from("order_items")
+     .select("product_id, quantity, unit_price, subtotal, products(name)")
+      .eq("order_id", order.id);
+
+    if (itemsError) {
+      const errorText = document.createElement("p");
+      errorText.textContent = "Product details loading failed: " + itemsError.message;
+      card.appendChild(errorText);
+    } else if (items && items.length > 0) {
+      items.forEach(item => {
+        const product = document.createElement("p");
+      const productName = Array.isArray(item.products)
+  ? item.products[0]?.name
+  : item.products?.name;
+
+product.textContent =
+  "Product: " + (productName || "Product #" + item.product_id) +
+  " | Quantity: " + item.quantity +
+  " | Unit Price: ₹" + item.unit_price +
+  " | Subtotal: ₹" + item.subtotal;
+        card.appendChild(product);
+      });
+    } else {
+      const empty = document.createElement("p");
+      empty.textContent = "No product details found.";
+      card.appendChild(empty);
+    }
+
+    const delivery = document.createElement("p");
+    delivery.textContent =
+      "Delivery Charge: ₹" + (order.delivery_charge || 0);
+
+    const total = document.createElement("h3");
+    total.textContent = "Grand Total: ₹" + order.total_amount;
+
+    card.appendChild(delivery);
+    card.appendChild(total);
     container.appendChild(card);
-  });
+  }
 }
 
 async function checkAdminDashboard() {
