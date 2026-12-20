@@ -411,7 +411,7 @@ async function loadAdminDashboard() {
   const container = document.getElementById("admin-orders");
   container.innerHTML = "";
 
-  orders.forEach(order => {
+for (const order of orders) {
     const card = document.createElement("div");
     card.style.cssText =
       "background:white;padding:15px;margin:12px 0;border-radius:10px;border:1px solid #ddd;";
@@ -434,7 +434,7 @@ async function loadAdminDashboard() {
         option.value = status;
         option.textContent = status.toUpperCase();
         select.appendChild(option);
-      });
+      };
 
     select.value = order.order_status || "pending";
     
@@ -494,6 +494,41 @@ paymentButton.onclick = async function () {
     card.appendChild(button);
     card.appendChild(paymentSelect);
 card.appendChild(paymentButton);
+  
+const itemsHeading = document.createElement("h4");
+itemsHeading.textContent = "Ordered Products";
+card.appendChild(itemsHeading);
+
+const { data: items, error: itemsError } = await supabaseClient
+  .from("order_items")
+  .select("product_id, quantity, unit_price, subtotal, products(name)")
+  .eq("order_id", order.id);
+
+if (itemsError) {
+  const errorText = document.createElement("p");
+  errorText.textContent = "Product details failed: " + itemsError.message;
+  card.appendChild(errorText);
+} else if (items && items.length > 0) {
+  items.forEach(item => {
+    const productName = Array.isArray(item.products)
+      ? item.products[0]?.name
+      : item.products?.name;
+
+    const productText = document.createElement("p");
+    productText.textContent =
+      "Product: " + (productName || "Product #" + item.product_id) +
+      " | Quantity: " + item.quantity +
+      " | Unit Price: ₹" + item.unit_price +
+      " | Subtotal: ₹" + item.subtotal;
+
+    card.appendChild(productText);
+  });
+} else {
+  const emptyText = document.createElement("p");
+  emptyText.textContent = "No product details found.";
+  card.appendChild(emptyText);
+}
+
     container.appendChild(card);
   });
 }
