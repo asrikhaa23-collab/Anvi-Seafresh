@@ -1014,7 +1014,7 @@ checkAdminDashboard();
   const container = document.getElementById("categories");
 
   if (error) {
-    container.innerHTML = "<p>Categories loading failed</p>";
+   container.innerHTML = "<p>Categories loading failed: " + error.message + "</p>";
     console.error("Category Error:", error.message, error.details, error.hint);
     return;
   }
