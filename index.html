@@ -229,7 +229,7 @@
   font-size: 14px;
 }
     }
-    body {
+   body {
   position: relative;
   isolation: isolate;
 }
@@ -241,10 +241,15 @@ body::before {
   background-image: url("https://fbbbfhmbjljprhgrndfp.supabase.co/storage/v1/object/public/products/WhatsApp%20Image%202026-12-14%20at%203.45.44%20PM.jpeg");
   background-position: center;
   background-repeat: no-repeat;
-  background-size: cover;
-  opacity: 0.10;
+  background-size: 420px auto;
+  opacity: 0.20;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
   </style>
 </head>
