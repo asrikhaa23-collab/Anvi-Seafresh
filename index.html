@@ -364,7 +364,11 @@
       style="width:100%;padding:12px;margin:8px 0;">
       <option value="">Select Category</option>
     </select>
-
+<textarea
+  id="new-product-description"
+  placeholder="Product Description"
+  style="width:100%;padding:12px;margin:8px 0;">
+</textarea>
     <input id="new-product-price"
       type="number"
       placeholder="Price"
@@ -705,6 +709,7 @@ if (itemsError) {
     .from("products")
     .insert({
       name,
+      description,
       category_id: Number(category_id),
       price,
       stock_quantity,
