@@ -889,8 +889,13 @@ checkAdminDashboard();
 
   container.innerHTML = data.map(category => `
     <div class="category">
-      <div class="emoji">🐟</div>
-      ${category.Name}
+     <img
+  src="https://fbbbfhmbjljprhgrndfp.supabase.co/storage/v1/object/public/products/Screenshot%202026-12-22%20031552.png"
+  alt="${category.Name}"
+  width="150"
+  style="width:150px;height:120px;object-fit:cover;border-radius:10px;"
+>
+<h3>${category.Name}</h3>
     </div>
   `).join("");
 }
