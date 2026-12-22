@@ -229,6 +229,23 @@
   font-size: 14px;
 }
     }
+    body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://fbbbfhmbjljprhgrndfp.supabase.co/storage/v1/object/public/products/WhatsApp%20Image%202026-12-14%20at%203.45.44%20PM.jpeg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.10;
+  pointer-events: none;
+  z-index: -1;
+}
   </style>
 </head>
 <body>
