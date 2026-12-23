@@ -257,21 +257,105 @@ body > * {
   position: relative;
   z-index: 1;
 }
+    
+.main-header {
+  background: #063b35;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 15px 20px;
+}
+
+.brand-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.brand-center img {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+}
+
+.brand-text {
+  text-align: left;
+}
+
+.brand-text h1 {
+  color: #ffffff;
+  font-size: 34px;
+  margin: 0;
+  font-weight: bold;
+}
+
+.brand-text p {
+  color: #e3c778;
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+.login-button {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+
+@media (max-width: 600px) {
+  .main-header {
+    min-height: 130px;
+    padding: 45px 10px 15px;
+  }
+
+  .brand-center {
+    gap: 10px;
+  }
+
+  .brand-center img {
+    width: 85px;
+    height: 85px;
+  }
+
+  .brand-text h1 {
+    font-size: 23px;
+  }
+
+  .brand-text p {
+    font-size: 14px;
+  }
+
+  .login-button {
+    right: 10px;
+    top: 8px;
+    font-size: 12px;
+  }
+}
+
   </style>
 </head>
 <body>
 
-<header>
- <div class="logo">
-  <img
-    src="https://fbbbfhmbjljprhgrndfp.supabase.co/storage/v1/object/public/branding/Anvi%20SeaFresh%20Fishing%20Emblem%20(1).png"
-    alt="Anvi SeaFresh Logo">
-</div>
-  <div>
-    <button id="login-btn">Login / Sign Up</button>
-    <span>Fresh Seafood</span>
+
+<header class="main-header">
+  <div class="brand-center">
+    <img
+      src="https://fbbbfhmbjljprhgrndfp.supabase.co/storage/v1/object/public/branding/Anvi%20SeaFresh%20Fishing%20Emblem%20(1).png"
+      alt="Anvi SeaFresh Logo">
+
+    <div class="brand-text">
+      <h1>Anvi SeaFresh</h1>
+      <p>Fresh Seafood</p>
+    </div>
   </div>
+
+  <button id="login-btn" class="login-button">
+    Login / Sign Up
+  </button>
 </header>
+
 <div id="auth-box" style="display:none; padding:20px; background:white;">
   <h2>Customer Login / Sign Up</h2>
 
