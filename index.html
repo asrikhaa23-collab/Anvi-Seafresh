@@ -252,15 +252,18 @@ body > * {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 15px;
+  width: 100%;
 }
+
 .brand-center img {
-  width: 35px !important;
-  height: 35px !important;
-  max-width: 35px !important;
+  width: clamp(65px, 9vw, 110px);
+  height: clamp(65px, 9vw, 110px);
   object-fit: contain;
   flex-shrink: 0;
+  display: block;
 }
+
 .brand-text {
   text-align: left;
 }
@@ -294,9 +297,8 @@ body > * {
     gap: 10px;
   }
 .brand-center img {
-  width: 30px !important;
-  height: 30px !important;
-  max-width: 30px !important;
+  width: 15px;
+  height: 15px;
 }
 
   .brand-text h1 {
