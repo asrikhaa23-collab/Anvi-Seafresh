@@ -296,10 +296,23 @@ body > * {
   .brand-center {
     gap: 10px;
   }
-.brand-center img {
-  width: 15px;
-  height: 15px;
-}
+@media (max-width: 600px) {
+
+  .main-header {
+    min-height: 130px;
+    padding: 45px 10px 15px;
+  }
+
+  .brand-center {
+    gap: 10px;
+  }
+
+  .brand-center img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
 
   .brand-text h1 {
     font-size: 23px;
@@ -314,6 +327,7 @@ body > * {
     top: 8px;
     font-size: 12px;
   }
+
 }
 
   </style>
